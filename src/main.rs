@@ -18,7 +18,7 @@ use std::sync::Arc;
 
 const VERSION: &str = concat!(
     env!("CARGO_PKG_VERSION"),
-    " (Wanaku 986a171823bf9106bb1273974d91f170fce6c622)"
+    " (Wanaku fd0d54f997910eafd5bafbb4de53bc945871f011)"
 );
 
 fn main() -> anyhow::Result<()> {

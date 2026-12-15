@@ -85,4 +85,4 @@ curl --fail-with-body "$endpoint" -H 'Content-Type: application/json' \
 Target calls use the same validation, governance, audit, and credential broker
 as direct MCP calls. The guest receives typed arguments and MCP results.
 Credentials stay in the host. Wanaku limits guest fuel, memory, execution time,
-concurrent execution, and nested calls. See the [Wanaku handler contract](https://github.com/wanaku-ai/wanaku/blob/986a171823bf9106bb1273974d91f170fce6c622/docs/extend/wasm-tool-handlers.md).
+concurrent execution, and nested calls. See the [Wanaku handler contract](https://github.com/wanaku-ai/wanaku/blob/fd0d54f997910eafd5bafbb4de53bc945871f011/docs/extend/wasm-tool-handlers.md).
