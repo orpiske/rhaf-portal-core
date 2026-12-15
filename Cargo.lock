@@ -327,6 +327,49 @@ dependencies = [
 ]
 
 [[package]]
+name = "axum"
+version = "0.8.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90"
+dependencies = [
+ "axum-core",
+ "bytes",
+ "futures-util",
+ "http",
+ "http-body",
+ "http-body-util",
+ "itoa",
+ "matchit",
+ "memchr",
+ "mime",
+ "percent-encoding",
+ "pin-project-lite",
+ "serde_core",
+ "sync_wrapper",
+ "tower",
+ "tower-layer",
+ "tower-service",
+]
+
+[[package]]
+name = "axum-core"
+version = "0.5.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08c78f31d7b1291f7ee735c1c6780ccde7785daae9a9206026862dab7d8792d1"
+dependencies = [
+ "bytes",
+ "futures-core",
+ "http",
+ "http-body",
+ "http-body-util",
+ "mime",
+ "pin-project-lite",
+ "sync_wrapper",
+ "tower-layer",
+ "tower-service",
+]
+
+[[package]]
 name = "backon"
 version = "1.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1932,16 +1975,19 @@ dependencies = [
 
 [[package]]
 name = "hyper"
-version = "1.12.0"
+version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c3e324da4c95177d6291d4c8730197c0d1822f8a9766814a4a44fa5ab797c9c"
+checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
 dependencies = [
  "atomic-waker",
  "bytes",
+ "futures-channel",
  "futures-core",
+ "h2",
  "http",
  "http-body",
  "httparse",
+ "httpdate",
  "itoa",
  "pin-project-lite",
  "smallvec",
@@ -1963,6 +2009,19 @@ dependencies = [
  "tokio-rustls",
  "tower-service",
  "webpki-roots",
+]
+
+[[package]]
+name = "hyper-timeout"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b90d566bffbce6a75bd8b09a05aa8c2cb1fabb6cb348f8840c9e4c90a0d83b0"
+dependencies = [
+ "hyper",
+ "hyper-util",
+ "pin-project-lite",
+ "tokio",
+ "tower-service",
 ]
 
 [[package]]
@@ -2421,14 +2480,12 @@ dependencies = [
  "fraction",
  "getrandom 0.3.4",
  "itoa",
- "jsonschema-macros",
- "jsonschema-regex",
- "jsonschema-value",
- "num-bigint 0.4.8",
+ "jsonschema-regex 0.61.2",
+ "jsonschema-value 0.61.2",
  "num-cmp",
  "num-traits",
  "percent-encoding",
- "referencing",
+ "referencing 0.61.2",
  "regex",
  "serde",
  "serde_json",
@@ -2438,10 +2495,53 @@ dependencies = [
 ]
 
 [[package]]
-name = "jsonschema-macros"
-version = "0.61.2"
+name = "jsonschema"
+version = "0.65.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3467cc02f0e5de53d77834726a4744c61bdd239336ae49902ff0cbf1842d930"
+checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
+dependencies = [
+ "ahash",
+ "bytecount",
+ "data-encoding",
+ "email_address",
+ "fancy-regex",
+ "fraction",
+ "getrandom 0.3.4",
+ "itoa",
+ "jsonschema-graph",
+ "jsonschema-macros",
+ "jsonschema-regex 0.65.0",
+ "jsonschema-value 0.65.0",
+ "num-bigint 0.4.8",
+ "num-integer",
+ "num-traits",
+ "percent-encoding",
+ "referencing 0.65.0",
+ "regex",
+ "serde",
+ "serde_json",
+ "strum 0.28.0",
+ "unicode-general-category",
+ "uuid-simd",
+]
+
+[[package]]
+name = "jsonschema-graph"
+version = "0.65.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
+dependencies = [
+ "ahash",
+ "jsonschema-value 0.65.0",
+ "referencing 0.65.0",
+ "serde_json",
+]
+
+[[package]]
+name = "jsonschema-macros"
+version = "0.65.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "48efc26c9e22ea794554748a4a5efa73fc2c8c6f2b63bb13348ec5d5a4d3556d"
 dependencies = [
  "jsonschema-macros-core",
  "proc-macro2",
@@ -2449,21 +2549,22 @@ dependencies = [
 
 [[package]]
 name = "jsonschema-macros-core"
-version = "0.61.2"
+version = "0.65.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75afa4b5e6986cc221f5339d7d6149360f0bf8e65bcb23617dc0f92900b576d2"
+checksum = "bb6ed3484db3d731c53e92a99318b8f32ac5680843f9f4e087f70e929dd72fd8"
 dependencies = [
  "fancy-regex",
  "indexmap 2.14.2",
- "jsonschema-regex",
+ "jsonschema-graph",
+ "jsonschema-regex 0.65.0",
  "percent-encoding",
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "referencing",
+ "referencing 0.65.0",
  "regex",
  "serde_json",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -2471,6 +2572,15 @@ name = "jsonschema-regex"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e41151614b6c927e21982be8bef5a26741ae5a0ae6a781eedee2aa930a980e6"
+dependencies = [
+ "regex-syntax",
+]
+
+[[package]]
+name = "jsonschema-regex"
+version = "0.65.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
 dependencies = [
  "regex-syntax",
 ]
@@ -2486,8 +2596,24 @@ dependencies = [
  "fraction",
  "getrandom 0.3.4",
  "memchr",
- "num-bigint 0.4.8",
  "num-cmp",
+ "num-traits",
+ "serde_json",
+ "zmij",
+]
+
+[[package]]
+name = "jsonschema-value"
+version = "0.65.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
+dependencies = [
+ "ahash",
+ "bytecount",
+ "fraction",
+ "getrandom 0.3.4",
+ "memchr",
+ "num-bigint 0.4.8",
  "num-traits",
  "serde_json",
  "zmij",
@@ -2799,6 +2925,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "matchit"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3"
+
+[[package]]
 name = "maybe-owned"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2898,6 +3030,12 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "mime"
+version = "0.3.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d5848f5a9e8117cf94f2f90faac24a87ff81600ff8628c1e3deaab572e76bfa1"
 
 [[package]]
 name = "minimal-lexical"
@@ -3276,6 +3414,84 @@ dependencies = [
 ]
 
 [[package]]
+name = "opentelemetry"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c1f1a6ac9c875a4941e4c7c085b61e8f4daa326de03b4701768c3491a6ad9ee"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+ "js-sys",
+ "pin-project-lite",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "opentelemetry-http"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "302249bd8ee804789faaa7b5b2cbf79bc61cb864714079c644e3828af5b7e811"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "http",
+ "opentelemetry",
+ "reqwest 0.13.5",
+]
+
+[[package]]
+name = "opentelemetry-otlp"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0756af24841e367128ef31c831999937b8b5c5197d47914590d8f4e2e88c2e1a"
+dependencies = [
+ "http",
+ "httpdate",
+ "opentelemetry",
+ "opentelemetry-http",
+ "opentelemetry-proto",
+ "opentelemetry_sdk",
+ "prost 0.14.6",
+ "reqwest 0.13.5",
+ "thiserror 2.0.21",
+ "tokio",
+ "tonic",
+ "tonic-types",
+]
+
+[[package]]
+name = "opentelemetry-proto"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d576f5dddc3299341bcd85a04be17b2564844c0c9563214f02d85f2524d1afae"
+dependencies = [
+ "opentelemetry",
+ "opentelemetry_sdk",
+ "prost 0.14.6",
+ "tonic",
+ "tonic-prost",
+]
+
+[[package]]
+name = "opentelemetry_sdk"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "372a912db2974d1990207006fd0e3aa0ef3fd4ad3be43c65cfaadf2206866061"
+dependencies = [
+ "futures-channel",
+ "futures-executor",
+ "futures-util",
+ "opentelemetry",
+ "percent-encoding",
+ "portable-atomic",
+ "rand 0.9.5",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-stream",
+]
+
+[[package]]
 name = "ouroboros"
 version = "0.18.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3436,6 +3652,26 @@ name = "pico-args"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
+
+[[package]]
+name = "pin-project"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6c2123f4708bbd422630a6dae7c03f678b1ce1f1c99e4c4b3beac69c8174cc9"
+dependencies = [
+ "pin-project-internal",
+]
+
+[[package]]
+name = "pin-project-internal"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "358938fd6df944c1e44bb328b60fb275f13c804aac47ba26a1165d45a3f87756"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
 
 [[package]]
 name = "pin-project-lite"
@@ -3727,6 +3963,9 @@ dependencies = [
  "dashmap",
  "http",
  "metrics",
+ "opentelemetry",
+ "opentelemetry-otlp",
+ "opentelemetry_sdk",
  "percent-encoding",
  "praxis-proxy-tls",
  "quixotic-plecostomus-core",
@@ -3736,8 +3975,10 @@ dependencies = [
  "serde",
  "thiserror 2.0.21",
  "tokio",
+ "tonic",
  "tracing",
  "tracing-appender",
+ "tracing-opentelemetry",
  "tracing-subscriber",
  "yaml_serde",
 ]
@@ -3805,6 +4046,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "tracing-opentelemetry",
  "yaml_serde",
 ]
 
@@ -3887,7 +4129,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2796faa41db3ec313a31f7624d9286acf277b52de526150b7e69f3debf891ee5"
 dependencies = [
  "bytes",
- "prost-derive",
+ "prost-derive 0.13.5",
+]
+
+[[package]]
+name = "prost"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ef0b569d1d907ab3a28596aee62cf1f61dacb0529a4bedcd8e7460e2d5228b4"
+dependencies = [
+ "bytes",
+ "prost-derive 0.14.6",
 ]
 
 [[package]]
@@ -3903,8 +4155,8 @@ dependencies = [
  "once_cell",
  "petgraph 0.7.1",
  "prettyplease",
- "prost",
- "prost-types",
+ "prost 0.13.5",
+ "prost-types 0.13.5",
  "regex",
  "syn 2.0.119",
  "tempfile",
@@ -3924,12 +4176,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "prost-derive"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
+dependencies = [
+ "anyhow",
+ "itertools 0.15.0",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "prost-types"
 version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "52c2c1bf36ddb1a1c396b3601a3cec27c2462e45f07c386894ec3ccf5332bd16"
 dependencies = [
- "prost",
+ "prost 0.13.5",
+]
+
+[[package]]
+name = "prost-types"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f29a7c4c7a84cef41a53d338a2d10d4f1b043ea5c3dde26db22ee2c9c1b1c75b"
+dependencies = [
+ "prost 0.14.6",
 ]
 
 [[package]]
@@ -4511,6 +4785,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "referencing"
+version = "0.65.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
+dependencies = [
+ "ahash",
+ "fluent-uri",
+ "getrandom 0.3.4",
+ "hashbrown 0.17.1",
+ "itoa",
+ "micromap",
+ "parking_lot 0.12.5",
+ "percent-encoding",
+ "serde_json",
+]
+
+[[package]]
 name = "regalloc2"
 version = "0.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4527,9 +4818,9 @@ dependencies = [
 
 [[package]]
 name = "regex"
-version = "1.13.1"
+version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -4539,9 +4830,9 @@ dependencies = [
 
 [[package]]
 name = "regex-automata"
-version = "0.4.18"
+version = "0.4.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -4550,9 +4841,9 @@ dependencies = [
 
 [[package]]
 name = "regex-syntax"
-version = "0.8.11"
+version = "0.8.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "regorus"
@@ -4591,7 +4882,9 @@ checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
 dependencies = [
  "base64 0.22.1",
  "bytes",
+ "futures-channel",
  "futures-core",
+ "futures-util",
  "http",
  "http-body",
  "http-body-util",
@@ -4665,7 +4958,7 @@ dependencies = [
 name = "rhaf-api"
 version = "0.1.0-dev"
 dependencies = [
- "jsonschema",
+ "jsonschema 0.61.2",
  "serde",
  "serde_json",
  "tempfile",
@@ -4682,7 +4975,7 @@ dependencies = [
  "clap",
  "form_urlencoded",
  "http",
- "jsonschema",
+ "jsonschema 0.65.0",
  "nix 0.32.0",
  "percent-encoding",
  "praxis-proxy-core",
@@ -5833,6 +6126,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
+name = "tonic"
+version = "0.14.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4afa42e3e9b8699a6306ba7dc44fb6f276300b0e1ea1a53f6e7a1571575c7673"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "bytes",
+ "h2",
+ "http",
+ "http-body",
+ "http-body-util",
+ "hyper",
+ "hyper-timeout",
+ "hyper-util",
+ "percent-encoding",
+ "pin-project",
+ "rustls-native-certs 0.8.5",
+ "socket2",
+ "sync_wrapper",
+ "tokio",
+ "tokio-rustls",
+ "tokio-stream",
+ "tokio-util",
+ "tower",
+ "tower-layer",
+ "tower-service",
+ "tracing",
+]
+
+[[package]]
 name = "tonic-build"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5841,9 +6166,31 @@ dependencies = [
  "prettyplease",
  "proc-macro2",
  "prost-build",
- "prost-types",
+ "prost-types 0.13.5",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "tonic-prost"
+version = "0.14.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "661635665bad9a3fe07d971e82b445144a7821a2e30658a8ba42ac16a7018179"
+dependencies = [
+ "bytes",
+ "prost 0.14.6",
+ "tonic",
+]
+
+[[package]]
+name = "tonic-types"
+version = "0.14.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "895631736e8b44255b805ec4db0c7ce94847dff9edeb0bd52e3c6a3494f7123e"
+dependencies = [
+ "prost 0.14.6",
+ "prost-types 0.14.6",
+ "tonic",
 ]
 
 [[package]]
@@ -5854,11 +6201,15 @@ checksum = "ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4"
 dependencies = [
  "futures-core",
  "futures-util",
+ "indexmap 2.14.2",
  "pin-project-lite",
+ "slab",
  "sync_wrapper",
  "tokio",
+ "tokio-util",
  "tower-layer",
  "tower-service",
+ "tracing",
 ]
 
 [[package]]
@@ -5945,6 +6296,22 @@ dependencies = [
  "log",
  "once_cell",
  "tracing-core",
+]
+
+[[package]]
+name = "tracing-opentelemetry"
+version = "0.34.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a904802a1b902f43638b677ff2a650847e3b4404101b6c586d648e8c1e3e8fe"
+dependencies = [
+ "js-sys",
+ "opentelemetry",
+ "smallvec",
+ "tracing",
+ "tracing-core",
+ "tracing-log",
+ "tracing-subscriber",
+ "web-time",
 ]
 
 [[package]]
@@ -6256,7 +6623,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-action-policy"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
@@ -6276,7 +6643,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-audit"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "form_urlencoded",
@@ -6293,16 +6660,19 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-evaluator"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
  "form_urlencoded",
  "http",
- "jsonschema",
+ "jsonschema 0.65.0",
  "praxis-proxy-filter",
+ "reqwest 0.12.28",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
  "tokio",
  "tracing",
  "utoipa",
@@ -6317,7 +6687,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-intercept"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
@@ -6333,7 +6703,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-mcp-metadata"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
@@ -6351,7 +6721,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-metrics"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "http",
@@ -6365,7 +6735,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-plugins"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "http",
@@ -6385,7 +6755,7 @@ dependencies = [
 [[package]]
 name = "wanaku-feature-simulation"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
@@ -6409,7 +6779,7 @@ version = "0.4.0-dev"
 dependencies = [
  "async-trait",
  "http",
- "jsonschema",
+ "jsonschema 0.65.0",
  "praxis-proxy-filter",
  "rand 0.10.4",
  "serde",
@@ -6428,12 +6798,12 @@ dependencies = [
 [[package]]
 name = "wanaku-filters"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
  "http",
- "jsonschema",
+ "jsonschema 0.65.0",
  "praxis-proxy-filter",
  "regex",
  "reqwest 0.12.28",
@@ -6449,13 +6819,16 @@ dependencies = [
 [[package]]
 name = "wanaku-infra"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "dashmap",
  "futures",
  "http",
+ "opentelemetry",
+ "opentelemetry_sdk",
  "praxis-proxy-core",
+ "praxis-proxy-filter",
  "praxis-proxy-tls",
  "redb",
  "reqwest 0.12.28",
@@ -6469,6 +6842,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "tracing-opentelemetry",
  "utoipa",
  "wanaku-types",
 ]
@@ -6476,7 +6850,7 @@ dependencies = [
 [[package]]
 name = "wanaku-server"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "bytes",
@@ -6517,7 +6891,7 @@ dependencies = [
 [[package]]
 name = "wanaku-types"
 version = "0.4.0-dev"
-source = "git+https://github.com/wanaku-ai/wanaku?rev=986a171823bf9106bb1273974d91f170fce6c622#986a171823bf9106bb1273974d91f170fce6c622"
+source = "git+https://github.com/wanaku-ai/wanaku?rev=fd0d54f997910eafd5bafbb4de53bc945871f011#fd0d54f997910eafd5bafbb4de53bc945871f011"
 dependencies = [
  "async-trait",
  "hex",
