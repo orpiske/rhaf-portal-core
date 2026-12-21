@@ -40,8 +40,8 @@ port reachable only by the authenticated proxy.
 Credential bindings use Wanaku's environment resolver and the shared broker.
 Use `env:VARIABLE_NAME` in the binding's `secretRefs` list. Set the variable
 in the Core process environment. Keep secret values out of configuration
-files. Core resolves brokered credentials only for HTTPS destinations.
-Credential-free HTTP forwards remain available.
+files. Core resolves brokered credentials for HTTPS and HTTP destinations.
+HTTP sends credentials without encryption, and Core logs a warning.
 
 Keep credentials out of forward URLs, including query parameters. The pinned
 Wanaku version can write these URLs to logs.

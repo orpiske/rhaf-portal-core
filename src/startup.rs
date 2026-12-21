@@ -645,10 +645,13 @@ fn validate_binding(value: &serde_yaml::Value) -> Result<()> {
     })?;
     let origin = NormalizedOrigin::from_address(binding.origin.as_str())
         .map_err(|_| anyhow::anyhow!("invalid credential binding origin"))?;
-    ensure!(
-        origin.as_str().starts_with("https://"),
-        "credential binding origin must use HTTPS"
-    );
+    if !origin.as_str().starts_with("https://") {
+        ensure!(
+            origin.as_str().starts_with("http://"),
+            "credential binding origin must use HTTP or HTTPS"
+        );
+        tracing::warn!("credential binding origin uses plain HTTP");
+    }
     Ok(())
 }
 
@@ -1473,16 +1476,15 @@ mod configuration_tests {
     }
 
     #[test]
-    fn plaintext_binding_origin_has_safe_indexed_diagnostic() -> Result<()> {
+    fn unsupported_binding_scheme_has_safe_indexed_diagnostic() -> Result<()> {
         let file = tempfile::NamedTempFile::new()?;
-        let config = "bindings:\n- id: HIDDEN\n  forwardId: HIDDEN\n  origin: http://HIDDEN\n  mechanism: {type: bearer}\n  secretRefs: [env:HIDDEN]\n  allowedPurposes: [discovery]\n";
+        let config = "bindings:\n- id: HIDDEN\n  forwardId: HIDDEN\n  origin: ftp://HIDDEN\n  mechanism: {type: bearer}\n  secretRefs: [env:HIDDEN]\n  allowedPurposes: [discovery]\n";
         std::fs::write(file.path(), config)?;
         let Err(error) = load_bootstrap(Some(file.path())) else {
-            bail!("plaintext binding accepted")
+            bail!("unsupported binding scheme accepted")
         };
         let diagnostic = format!("{error:#}");
         assert!(diagnostic.contains("bindings[0]"));
-        assert!(diagnostic.contains("HTTPS"));
         assert!(!diagnostic.contains("HIDDEN"));
         Ok(())
     }
